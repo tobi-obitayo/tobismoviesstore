@@ -13,4 +13,121 @@
     </div>
   </div>
 </div>
+
+<!-- Feedback Modal -->
+<div class="modal fade" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="feedbackModalLabel">Share Your Checkout Experience</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>We'd love to hear about your checkout experience! Your feedback helps us improve our service.</p>
+        <form id="feedbackForm">
+          {% csrf_token %}
+          <input type="hidden" id="orderId" value="{{ template_data.order_id }}">
+          
+          <div class="mb-3">
+            <label for="userName" class="form-label">Your Name (Optional)</label>
+            <input type="text" class="form-control" id="userName" placeholder="Leave empty to remain anonymous">
+            <small class="form-text text-muted">You can leave this field empty if you prefer to remain anonymous.</small>
+          </div>
+          
+          <div class="mb-3">
+            <label for="feedbackText" class="form-label">How was your checkout experience?</label>
+            <textarea class="form-control" id="feedbackText" rows="4" placeholder="Share your thoughts about the checkout process..." required></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="submitFeedback()">Submit Feedback</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Success Alert -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 11">
+  <div id="feedbackSuccessToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto">Thank You!</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+      Your feedback has been submitted successfully.
+    </div>
+  </div>
+</div>
+
+<script>
+// Show modal automatically if flag is set
+{% if template_data.show_feedback_modal %}
+window.addEventListener('DOMContentLoaded', (event) => {
+    const feedbackModal = new bootstrap.Modal(document.getElementById('feedbackModal'));
+    feedbackModal.show();
+});
+{% endif %}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+async function submitFeedback() {
+    const userName = document.getElementById('userName').value;
+    const feedbackText = document.getElementById('feedbackText').value;
+    const orderId = document.getElementById('orderId').value;
+    
+    if (!feedbackText.trim()) {
+        alert('Please provide your feedback about the checkout process.');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/cart/submit-feedback/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({
+                order_id: orderId,
+                user_name: userName,
+                feedback_text: feedbackText
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('feedbackModal'));
+            modal.hide();
+            
+            // Show success toast
+            const toastElement = document.getElementById('feedbackSuccessToast');
+            const toast = new bootstrap.Toast(toastElement);
+            toast.show();
+        } else {
+            alert('Error submitting feedback: ' + (data.error || 'Unknown error'));
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred while submitting feedback.');
+    }
+}
+</script>
+
 {% endblock content %}

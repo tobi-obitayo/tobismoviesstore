@@ -30,6 +30,8 @@
             <a class="nav-link"
               href="{% url 'cart.index' %}">Cart</a>
             <div class="vr bg-white mx-2 d-none d-lg-block"></div>
+            <a
+            href="{% url 'cart.feedback' %}" class="nav-link">Customer Feedback</a>
             {% if user.is_authenticated %}
             <a class="nav-link"
               href="{% url 'accounts.orders' %}">Orders
@@ -62,8 +64,8 @@
           <div class="col-md-6 col-lg-6 col-xl-6 mx-auto mb-4">
             <b>MOVIES STORE</b>
             <hr />
-            <p>Welcome to Movies Store, your premier online destination for a cinematic 
-              adventure like no other! Dive into the world of movies from the comfort of your own home with our user-friendly 
+            <p>Welcome to Movies Store, your premier online destination for a cinematic
+              adventure like no other! Dive into the world of movies from the comfort of your own home with our user-friendly
               and immersive online movie store.</p>
           </div>
           <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mb-4">
@@ -84,7 +86,7 @@
     <section class="p-3 ms-footer-bottom bg-dark">
       <div class="container d-flex justify-content-between">
         <div class="me-5 text-white">
-          <span>DESIGNED BY <a href="https://readbeforeaccepting.substack.com/" target="_blank">TOBI</a> & 
+          <span>DESIGNED BY <a href="https://readbeforeaccepting.substack.com/" target="_blank">TOBI</a> &
             <a href="https://www.linkedin.com/in/tobi-obitayo/" target="_blank">TOBI</a>
           </span>
         </div>

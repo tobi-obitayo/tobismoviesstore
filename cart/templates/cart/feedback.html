@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-3">
+  <div class="container">
+    <div class="row mt-3">
+      <div class="col mx-auto mb-3">
+        <h2>Customer Feedback</h2>
+        <hr />
+        <p>Here's what our customers are saying about their checkout experience:</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        {% if template_data.feedbacks %}
+          {% for feedback in template_data.feedbacks %}
+          <div class="card mb-3">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title">
+                  {% if feedback.user_name %}
+                    {{ feedback.user_name }}
+                  {% else %}
+                    Anonymous
+                  {% endif %}
+                </h5>
+                <small class="text-muted">
+                  Order #{{ feedback.order.id }} - {{ feedback.created_at|date:"M d, Y g:i A" }}
+                </small>
+              </div>
+              <p class="card-text">{{ feedback.feedback_text }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="alert alert-info" role="alert">
+            No feedback has been submitted yet.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if template_data.feedbacks %}
+    <div class="row mt-3">
+      <div class="col-12">
+        <div class="card bg-light">
+          <div class="card-body">
+            <h6 class="card-title">Summary</h6>
+            <p class="mb-0">Total Feedback Received: <strong>{{ template_data.feedbacks|length }}</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock content %}

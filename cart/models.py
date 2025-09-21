@@ -21,3 +21,14 @@ class Item(models.Model):
         on_delete=models.CASCADE)
     def __str__(self):
         return str(self.id) + ' - ' + self.movie.name
+
+class Feedback(models.Model):
+    id = models.AutoField(primary_key=True)
+    user_name = models.CharField(max_length=255, blank=True, null=True)
+    feedback_text = models.TextField()
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='feedback')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        name = self.user_name if self.user_name else "Anonymous"
+        return f"Feedback from {name} - Order #{self.order.id}"
