@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load review_tags %}
+{% block content %}
+<div class="p-3">
+  <div class="container">
+    <div class="row mt-3">
+      <div class="col mx-auto mb-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2>Tobi's Reviews</h2>
+          {% if perms.reviews.change_tobireview %}
+          <a class="btn bg-dark text-white" href="{% url 'reviews.write' %}">Write a review</a>
+          {% endif %}
+        </div>
+        <hr />
+        <form method="GET">
+          <div class="row">
+            <div class="col-auto">
+              <div class="input-group col-auto">
+                <label class="input-group-text" for="search">Search</label>
+                <input type="text" class="form-control" id="search" name="search" value="{{ template_data.search_term }}">
+              </div>
+            </div>
+            <div class="col-auto">
+              <button class="btn bg-dark text-white" type="submit">Search</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    {% if template_data.drafts %}
+    <div class="card mb-4">
+      <div class="card-header">Your drafts (only you can see these)</div>
+      <ul class="list-group list-group-flush">
+        {% for draft in template_data.drafts %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>{{ draft.movie.name }}{% if draft.headline %} - {{ draft.headline }}{% endif %}</span>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'reviews.edit' id=draft.id %}">Keep writing</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    <div class="row">
+      {% for review in template_data.reviews %}
+      {% include 'reviews/_card.html' %}
+      {% empty %}
+      <p class="text-muted">
+        {% if template_data.search_term %}No reviews match "{{ template_data.search_term }}".{% else %}No reviews yet. Check back soon!{% endif %}
+      </p>
+      {% endfor %}
+    </div>
+    <h4 class="mt-4">How I rate movies</h4>
+    <hr />
+    {% rating_scale %}
+  </div>
+</div>
+{% endblock content %}

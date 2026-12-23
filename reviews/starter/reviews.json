@@ -1,0 +1,39 @@
+[
+  {
+    "movie": "Treasure Planet",
+    "description": "Disney's 2002 animated space adventure, based on Treasure Island. A restless teenager follows a map across the stars to a legendary pirate hoard.",
+    "price": 7,
+    "poster": "treasure_planet.jpg",
+    "headline": "A true coming of age story",
+    "rating": "4.0",
+    "body": [
+      "One of the best Disney films I have watched. A true coming of age story with wonderful animations and memorable characters. Also memorable as the first movie watched in the MStreet Home Cinema."
+    ]
+  },
+  {
+    "movie": "The Super Mario Galaxy Movie",
+    "description": "The 2026 sequel to The Super Mario Bros. Movie sends Mario and friends on an animated adventure into space.",
+    "price": 7,
+    "poster": "super_mario_galaxy.jpg",
+    "headline": "A fun, simple trip to the theater with my brothers",
+    "rating": "3.5",
+    "body": [
+      "This was a fun movie. A sequel to a wonderful origin of the Animated Mario Universe. I watched this in theater with my brothers and I enjoyed the simplicity of the storyline.",
+      "Bowser Jr. wanting to rekindle with his father was a clean motive for his actions but also cleanly puts him in the antagonist category. There were a couple moments that made me scratch my head as I was not familiar with the lore, but overall I thoroughly enjoyed it."
+    ]
+  },
+  {
+    "movie": "Dune: Part Three",
+    "description": "Denis Villeneuve's 2026 conclusion to his Dune trilogy, following Paul Atreides after his rise to the throne.",
+    "price": 7,
+    "poster": "dune_part_three.jpg",
+    "headline": "Best cinema experience, probably of all time",
+    "rating": "4.5",
+    "body": [
+      "The review comes fresh as my viewing was roughly 3 days ago. At 2:30am. In IMAX 70mm. Best cinema experience this year, and probably of all time.",
+      "The IMAX screen was breathtaking. The vastness of the screen was like no other, monumental in its height. Also there were no traditional previews, only a Michael B. Jordan clip release of a racing movie, which helped me understand the beauty of the screen.",
+      "Then the movie came and I found it to be a motion picture spectacle. The opening scene was beautiful and had me engrossed in my seat. After the build up of Part 1 and Part 2, I found it refreshing to go into the movie knowing there was a conclusion (a very epic conclusion).",
+      "I have had troubling thoughts regarding the message of Dune compared with the visual and auditory art that is displayed, but the beauty of science fiction is the acceptance of confusion and unreliability. Dune aligns its commentary with messianic figures and the danger of believing in them. Ultimately its impact does not teach you how to interpret this current world, it just suggests that this world is imperfect, which I do not disagree with."
+    ]
+  }
+]

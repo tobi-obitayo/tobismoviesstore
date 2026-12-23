@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
 {% load static %}
+{% load review_tags %}
 <div class="p-3">
   <div class="container">
     <div class="row mt-3">
@@ -33,6 +34,9 @@
             <a href="{% url 'movies.show' id=movie.id %}" class="btn bg-dark text-white">
               {{ movie.name }}
             </a>
+            {% if movie.tobi_review.is_published %}
+            <div class="mt-2 small">{{ movie.tobi_review.rating|stars }}<br />Tobi's rating</div>
+            {% endif %}
           </div>
         </div>
       </div>

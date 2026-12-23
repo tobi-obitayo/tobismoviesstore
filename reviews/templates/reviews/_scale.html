@@ -1,0 +1,13 @@
+<ul class="rating-scale{% if rating %} rating-scale-single{% endif %}">
+  {% for step in steps %}
+  <li class="{% if step.whole %}is-whole{% else %}is-half{% endif %}{% if step.filled %} is-filled{% endif %}{% if step.current %} is-current{% endif %}"{% if step.current %} aria-current="true"{% endif %}>
+    <div class="step">
+      <span class="number">{{ step.label }}</span>
+      <span class="meaning">{{ step.meaning }}</span>
+    </div>
+    {% if step.current %}
+    <span class="verdict"><b>{{ step.label }}</b> {{ step.meaning }}</span>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>

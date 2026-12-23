@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     'movies',
     'accounts',
     'cart',
+    'movie_requests',
+    'reviews',
 ]
 
 MIDDLEWARE = [

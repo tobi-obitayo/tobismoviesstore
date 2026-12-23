@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load review_tags %}
+{% block content %}
+{% with review=template_data.review %}
+<div class="p-3">
+  <div class="container">
+    <div class="row mt-3">
+      <div class="col-md-8 mb-3">
+        {% if not review.is_published %}
+        <div class="alert alert-warning">This is a draft. Only you can see it.</div>
+        {% endif %}
+        <h2>{{ review.movie.name }}</h2>
+        <hr />
+        {% if review.headline %}<h4>{{ review.headline }}</h4>{% endif %}
+        <p class="mb-1">{{ review.rating|stars }}</p>
+        <p class="text-muted">
+          By Tobi{% if review.published_at %} on {{ review.published_at|date:"F j, Y" }}{% endif %}{% if review.watched_on %} &middot; Watched {{ review.watched_on|date:"F j, Y" }}{% endif %}
+        </p>
+        <div class="review-body">{{ review.body|linebreaks }}</div>
+        {% if review.rating %}
+        <h5 class="mt-4">Where it lands on my scale</h5>
+        {% rating_scale review.rating %}
+        {% endif %}
+        {% if perms.reviews.change_tobireview %}
+        <a class="btn btn-primary" href="{% url 'reviews.edit' id=review.id %}">Edit</a>
+        {% endif %}
+        <a class="btn btn-outline-secondary" href="{% url 'reviews.index' %}">All reviews</a>
+      </div>
+      <div class="col-md-4 mb-3 text-center">
+        <img src="{{ review.movie.image.url }}" class="rounded img-card-400 mw-100" alt="{{ review.movie.name }} poster" />
+        <p class="mt-3">
+          <a class="btn bg-dark text-white" href="{% url 'movies.show' id=review.movie.id %}">Get it in the store - ${{ review.movie.price }}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endwith %}
+{% endblock content %}

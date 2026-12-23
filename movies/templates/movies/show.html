@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
 {% load static %}
+{% load review_tags %}
 <div class="p-3">
   <div class="container">
     <div class="row mt-3">
@@ -25,7 +26,29 @@
             </div>
           </form>
         </p>
-        <h2>Reviews</h2>
+        {% if template_data.movie.tobi_review.is_published %}
+        {% with review=template_data.movie.tobi_review %}
+        <h2>Tobi's Review</h2>
+        <hr />
+        <div class="card mb-4">
+          <div class="card-body">
+            <h5 class="card-title">{{ review.headline }}</h5>
+            <div class="mb-2">{{ review.rating|stars }}</div>
+            <p class="card-text">{{ review.body|truncatewords:50 }}</p>
+            <a class="btn bg-dark text-white" href="{{ review.get_absolute_url }}">Read the full review</a>
+          </div>
+        </div>
+        {% endwith %}
+        {% elif perms.reviews.change_tobireview %}
+        <p>
+          {% if template_data.movie.tobi_review %}
+          <a class="btn btn-outline-secondary" href="{% url 'reviews.edit' id=template_data.movie.tobi_review.id %}">Finish your draft review</a>
+          {% else %}
+          <a class="btn btn-outline-secondary" href="{% url 'reviews.write' %}?movie={{ template_data.movie.id }}">Write your review</a>
+          {% endif %}
+        </p>
+        {% endif %}
+        <h2>Visitor Reviews</h2>
         <hr />
         <ul class="list-group">
           {% for review in template_data.reviews %}

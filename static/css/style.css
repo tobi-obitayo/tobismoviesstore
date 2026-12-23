@@ -40,3 +40,216 @@
   width: fit-content;
   max-height: 400px;
 }
+.stars {
+  color: #e0a800;
+  white-space: nowrap;
+}
+.review-poster {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+}
+.review-body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* Rating scale: a ruler. Whole ratings hang below the line, halves sit above. */
+.rating-scale {
+  --ink: #2e2e2e;
+  --quiet: #6c757d;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+}
+.rating-scale li {
+  position: relative;
+  height: 172px;
+}
+/* The line itself, drawn in pieces so part of it can be filled. */
+.rating-scale li::before {
+  content: "";
+  position: absolute;
+  top: 78px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ink);
+}
+.rating-scale .step {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  padding: 0 14px 0 10px;
+  border-left: 1px solid #adb5bd;
+}
+.rating-scale li:last-child .step {
+  width: 100%;
+  padding-right: 0;
+}
+.rating-scale .is-half .step {
+  bottom: 94px;
+  height: 56px;
+}
+.rating-scale .is-whole .step {
+  top: 80px;
+  height: 84px;
+  padding-top: 10px;
+  border-left: 2px solid var(--ink);
+}
+.rating-scale .number {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.rating-scale .is-whole .number {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: normal;
+}
+.rating-scale .meaning {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--quiet);
+}
+.rating-scale .is-whole .meaning {
+  color: var(--ink);
+}
+
+/* On a review: the same ruler, filled up to this movie's rating. */
+.rating-scale-single {
+  margin: 1rem 0 1.5rem;
+}
+.rating-scale-single li {
+  height: 74px;
+}
+.rating-scale-single li::before {
+  top: 40px;
+  background: #ced4da;
+}
+.rating-scale-single .is-filled::before {
+  top: 38px;
+  height: 6px;
+  background: #e0a800;
+}
+.rating-scale-single .step,
+.rating-scale-single .is-half .step,
+.rating-scale-single .is-whole .step {
+  top: 42px;
+  bottom: auto;
+  left: auto;
+  right: 0;
+  width: 0;
+  height: 8px;
+  padding: 0;
+  border-left: 0;
+  border-right: 1px solid #adb5bd;
+}
+.rating-scale-single .is-whole .step {
+  height: 12px;
+}
+.rating-scale-single .meaning,
+.rating-scale-single .is-half .number {
+  display: none;
+}
+.rating-scale-single .is-whole .number {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--quiet);
+}
+.rating-scale-single .is-current .step {
+  top: 0;
+  height: 54px;
+  border-right: 2px solid var(--ink);
+}
+.rating-scale-single .is-current .step .number,
+.rating-scale-single .is-current .step .meaning {
+  display: none;
+}
+.rating-scale-single .verdict {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 10px);
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+/* High ratings sit near the right edge, so their label goes on the left. */
+.rating-scale-single li:nth-child(n+6) .verdict {
+  left: auto;
+  right: 12px;
+}
+
+/* On phones and tablets the full ruler stands upright. */
+@media (max-width: 991px) {
+  .rating-scale:not(.rating-scale-single) {
+    display: flex;
+    flex-direction: column-reverse;
+    border-left: 2px solid var(--ink);
+  }
+  .rating-scale:not(.rating-scale-single) li {
+    height: auto;
+    padding: 7px 0 7px 40px;
+  }
+  .rating-scale:not(.rating-scale-single) li::before {
+    top: 50%;
+    right: auto;
+    width: 14px;
+    height: 1px;
+    background: #adb5bd;
+  }
+  .rating-scale:not(.rating-scale-single) .is-whole::before {
+    width: 28px;
+    height: 2px;
+    background: var(--ink);
+  }
+  .rating-scale:not(.rating-scale-single) .step {
+    position: static;
+    display: flex;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+  .rating-scale:not(.rating-scale-single) .number {
+    width: 48px;
+  }
+  .rating-scale:not(.rating-scale-single) .meaning {
+    margin: 0;
+    font-size: 15px;
+  }
+  .rating-scale-single .verdict {
+    font-size: 14px;
+  }
+}
+
+/* Site name in the navbar */
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: Poppins, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.site-brand b {
+  display: block;
+  font-weight: 700;
+  color: #ff4b4b;
+}
