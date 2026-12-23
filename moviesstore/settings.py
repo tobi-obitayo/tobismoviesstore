@@ -13,20 +13,28 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
+# Safe defaults for the live site. Each computer has its own
+# moviesstore/local_settings.py with its secret key, and that file is never
+# committed. See moviesstore/local_settings.example.py.
+DEBUG = False
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-6c3(*lmy7r4tc+i32d$g3hlyyqv72b=m4rk&@7x_#e-*v@k83&'
+ALLOWED_HOSTS = ['tobitayo.pythonanywhere.com', 'localhost', '127.0.0.1']
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = ['*']
+try:
+    from .local_settings import *
+except ModuleNotFoundError as error:
+    if error.name != 'moviesstore.local_settings':
+        raise
+    raise ImproperlyConfigured(
+        'moviesstore/local_settings.py is missing. Copy '
+        'moviesstore/local_settings.example.py and follow the steps inside it.'
+    ) from None
 
 
 # Application definition

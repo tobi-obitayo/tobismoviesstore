@@ -11,7 +11,11 @@ python manage.py runserver
 ```
 
 Then open http://localhost:8000. On a new computer, first run
-`python3 -m venv .venv`, activate it, then `pip install -r requirements.txt` and `python manage.py migrate`.
+`python3 -m venv .venv`, activate it, then run `pip install -r requirements.txt`. Copy
+`moviesstore/local_settings.example.py` to `local_settings.py` and follow the steps inside it, then run
+`python manage.py migrate`.
+
+The database and `local_settings.py` stay out of git on purpose. Each computer has its own.
 
 ## Follow one click: opening a review
 

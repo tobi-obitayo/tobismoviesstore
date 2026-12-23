@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Private to each computer
+moviesstore/local_settings.py
+*.sqlite3
