@@ -38,6 +38,9 @@ def clear(request):
 
 @login_required
 def purchase(request):
+    # Only the button on the cart page can place an order, not a plain link.
+    if request.method != 'POST':
+        return redirect('cart.index')
     cart = request.session.get('cart', {})
     movie_ids = list(cart.keys())
     if (movie_ids == []):

@@ -4,7 +4,7 @@ from io import BytesIO, StringIO
 
 from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.core.management import call_command
+from django.core.management import CommandError, call_command
 from django.db.models import ProtectedError
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -93,10 +93,10 @@ class ReviewTests(TestCase):
 
     def test_load_reviews_is_safe_to_run_twice(self):
         call_command('load_reviews', stdout=StringIO())
-        self.assertEqual(TobiReview.objects.filter(is_published=True).count(), 3)
+        self.assertEqual(TobiReview.objects.filter(is_published=True).count(), 4)
         TobiReview.objects.filter(movie__name='Treasure Planet').update(headline='Edited')
         call_command('load_reviews', stdout=StringIO())
-        self.assertEqual((TobiReview.objects.count(), Movie.objects.count()), (3, 5))
+        self.assertEqual((TobiReview.objects.count(), Movie.objects.count()), (4, 6))
         self.assertTrue(TobiReview.objects.filter(headline='Edited').exists())
 
     # Who can write
@@ -179,9 +179,43 @@ class ReviewTests(TestCase):
         self.client.post(reverse('cart.add', args=[self.movie.id]), {'quantity': 2})
         self.assertContains(self.client.get(reverse('cart.index')), '$14')
         self.client.get(reverse('cart.purchase'))
+        self.assertFalse(Order.objects.exists())
+        self.client.post(reverse('cart.purchase'))
         self.assertEqual(Order.objects.get().total, 14)
         self.assertContains(self.client.get(reverse('accounts.orders')), 'Up')
         self.client.post(reverse('movies.create_review', args=[self.movie.id]), {'comment': 'nice'})
         self.assertEqual(Review.objects.get().comment, 'nice')
         self.assertContains(self.client.get(reverse('movies.show', args=[self.movie.id])), 'nice')
         self.assertEqual(self.client.get(reverse('movies.show', args=[999])).status_code, 404)
+
+    # Roles
+
+    def test_writer_can_review_but_not_use_admin(self):
+        call_command('make_writer', 'visitor', stdout=StringIO())
+        self.client.force_login(self.visitor)
+        self.assertContains(self.client.get(reverse('reviews.index')), 'Write a review')
+        self.post_new(action='draft', headline='Draft one')
+        review = TobiReview.objects.get()
+        self.assertContains(self.client.get(review.get_absolute_url()), 'Draft one')
+        self.client.post(reverse('reviews.edit', args=[review.id]),
+            dict(headline='Live', rating='4.0', body='b', action='publish'))
+        review.refresh_from_db()
+        self.assertTrue(review.is_published)
+        self.assertEqual(self.client.get('/admin/').status_code, 302)
+        self.client.post(reverse('reviews.delete', args=[review.id]))
+        self.assertFalse(TobiReview.objects.exists())
+
+    def test_make_writer_needs_a_real_account(self):
+        with self.assertRaisesMessage(CommandError, 'No account called "nobody"'):
+            call_command('make_writer', 'nobody', stdout=StringIO())
+
+    def test_members_can_only_delete_their_own_comments(self):
+        mine = Review.objects.create(movie=self.movie, user=self.visitor, comment='mine')
+        other = Review.objects.create(movie=self.movie, user=self.tobi, comment='other')
+        self.client.force_login(self.visitor)
+        def url(comment):
+            return reverse('movies.delete_review', args=[self.movie.id, comment.id])
+        self.assertEqual(self.client.get(url(mine)).status_code, 405)
+        self.assertEqual(self.client.post(url(other)).status_code, 404)
+        self.client.post(url(mine))
+        self.assertEqual(list(Review.objects.all()), [other])

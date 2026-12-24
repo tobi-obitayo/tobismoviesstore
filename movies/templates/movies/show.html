@@ -64,9 +64,11 @@
             <a class="btn btn-primary"
               href="{% url 'movies.edit_review' id=template_data.movie.id review_id=review.id %}">Edit
             </a>
-            <a class="btn btn-danger"
-              href="{% url 'movies.delete_review' id=template_data.movie.id review_id=review.id %}">Delete
-            </a>
+            <form method="POST" class="d-inline"
+              action="{% url 'movies.delete_review' id=template_data.movie.id review_id=review.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
             {% endif %}
           </li>
           {% endfor %}

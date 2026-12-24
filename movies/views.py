@@ -3,6 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 # Create your views here.
 from .models import Movie, Review
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 def index(request):
     search_term = request.GET.get('search')
     if search_term:
@@ -59,6 +60,7 @@ def edit_review(request, id, review_id):
         return redirect('movies.show', id=id)
 
 @login_required
+@require_POST
 def delete_review(request, id, review_id):
     review = get_object_or_404(Review, id=review_id, user=request.user)
     review.delete()
