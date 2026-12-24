@@ -1,5 +1,6 @@
 import shutil
 import tempfile
+from datetime import datetime, timezone
 from io import BytesIO, StringIO
 
 from django.contrib.auth.models import User
@@ -73,6 +74,11 @@ class ReviewTests(TestCase):
         self.client.force_login(self.tobi)
         self.assertContains(self.client.get(review.get_absolute_url()), 'This is a draft')
         self.assertContains(self.client.get(reverse('reviews.index')), 'Keep writing')
+
+    def test_evening_reviews_show_the_eastern_date(self):
+        # 2 a.m. UTC on the 24th is still 9 p.m. on the 23rd in New York.
+        review = self.make_review(published_at=datetime(2026, 12, 24, 2, tzinfo=timezone.utc))
+        self.assertContains(self.client.get(review.get_absolute_url()), 'December 23, 2026')
 
     def test_search(self):
         self.make_review()
