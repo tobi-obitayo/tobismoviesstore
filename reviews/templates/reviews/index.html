@@ -12,19 +12,7 @@
           {% endif %}
         </div>
         <hr />
-        <form method="GET">
-          <div class="row">
-            <div class="col-auto">
-              <div class="input-group col-auto">
-                <label class="input-group-text" for="search">Search</label>
-                <input type="text" class="form-control" id="search" name="search" value="{{ template_data.search_term }}">
-              </div>
-            </div>
-            <div class="col-auto">
-              <button class="btn bg-dark text-white" type="submit">Search</button>
-            </div>
-          </div>
-        </form>
+        {% include '_search.html' with placeholder='Movie or headline' %}
       </div>
     </div>
     {% if template_data.drafts %}

@@ -286,6 +286,24 @@
   }
 }
 
+/* Search bar on the reviews and movies pages */
+.search-form {
+  max-width: 420px;
+}
+@media (max-width: 575px) {
+  .search-form {
+    max-width: none;
+  }
+  /* The button already says Search, so give the box that room instead. */
+  .search-form .input-group-text {
+    display: none;
+  }
+  .search-form .form-control {
+    margin-left: 0 !important;
+    border-radius: 6px !important;
+  }
+}
+
 /* Site name in the navbar */
 .site-brand {
   display: flex;

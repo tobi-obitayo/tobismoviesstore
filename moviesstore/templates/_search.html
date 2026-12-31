@@ -1,0 +1,7 @@
+<form method="GET" class="search-form d-flex gap-2">
+  <div class="input-group">
+    <label class="input-group-text" for="search">Search</label>
+    <input type="text" class="form-control" id="search" name="search" aria-label="Search" placeholder="{{ placeholder }}" value="{{ template_data.search_term|default:'' }}">
+  </div>
+  <button class="btn bg-dark text-white" type="submit">Search</button>
+</form>
