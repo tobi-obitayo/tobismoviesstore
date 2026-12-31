@@ -14,7 +14,7 @@
         {% if review.headline %}<h4>{{ review.headline }}</h4>{% endif %}
         <p class="mb-1">{{ review.rating|stars }}</p>
         <p class="text-muted">
-          By Tobi{% if review.published_at %} on {{ review.published_at|date:"F j, Y" }}{% endif %}{% if review.watched_on %} &middot; Watched {{ review.watched_on|date:"F j, Y" }}{% endif %}
+          By Tobi{% if review.published_at %} on {{ review.published_at|date:"F j, Y" }}{% endif %}{% if review.watched_on %} &middot; Watched {% if review.watched_day_known %}{{ review.watched_on|date:"F j, Y" }}{% else %}{{ review.watched_on|date:"F Y" }}{% endif %}{% endif %}
         </p>
         <div class="review-body">{{ review.body|linebreaks }}</div>
         {% if review.rating %}

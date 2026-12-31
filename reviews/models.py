@@ -42,6 +42,8 @@ class TobiReview(models.Model):
     rating = models.DecimalField(max_digits=2, decimal_places=1,
         choices=RATING_CHOICES, null=True, blank=True)
     watched_on = models.DateField('date watched', null=True, blank=True)
+    # When only the month is known, watched_on is the 1st and this is False.
+    watched_day_known = models.BooleanField('show the exact day watched', default=True)
     body = models.TextField('review', blank=True)
     is_published = models.BooleanField('published', default=False)
     published_at = models.DateTimeField(null=True, blank=True, editable=False)

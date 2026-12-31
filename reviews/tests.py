@@ -1,6 +1,6 @@
 import shutil
 import tempfile
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from io import BytesIO, StringIO
 
 from django.contrib.auth.models import User
@@ -147,6 +147,36 @@ class ReviewTests(TestCase):
         self.client.post(url, dict(headline='New', rating='5.0', body='b', action='draft'))
         review.refresh_from_db()
         self.assertFalse(review.is_published)
+
+    def test_watched_date_can_be_just_a_month(self):
+        self.client.force_login(self.tobi)
+        self.post_new(watched_month=3, watched_year=2026)
+        review = TobiReview.objects.get()
+        self.assertContains(self.client.get(review.get_absolute_url()), 'Watched March 2026')
+        # Editing shows the month and leaves the day empty.
+        url = reverse('reviews.edit', args=[review.id])
+        form = self.client.get(url).context['template_data']['form']
+        self.assertEqual([form[name].value() for name in
+            ('watched_month', 'watched_year', 'watched_day')], [3, 2026, None])
+        data = dict(headline='h', rating='4.0', body='b', action='publish')
+        self.client.post(url, {**data, 'watched_month': 3, 'watched_year': 2026, 'watched_day': 14})
+        self.assertContains(self.client.get(review.get_absolute_url()), 'Watched March 14, 2026')
+        self.assertEqual(self.client.get(url).context['template_data']['form']['watched_day'].value(), 14)
+        self.client.post(url, data)
+        review.refresh_from_db()
+        self.assertIsNone(review.watched_on)
+
+    def test_watched_date_mistakes(self):
+        self.client.force_login(self.tobi)
+        self.assertContains(self.post_new(watched_month=3), 'Add the year too.')
+        self.assertContains(self.post_new(watched_year=2026), 'Pick the month too.')
+        self.assertContains(self.post_new(watched_month=2, watched_year=2026, watched_day=30),
+            'have this day.')
+        self.assertFalse(TobiReview.objects.exists())
+
+    def test_older_reviews_keep_their_exact_day(self):
+        review = self.make_review(watched_on=date(2026, 3, 14))
+        self.assertContains(self.client.get(review.get_absolute_url()), 'Watched March 14, 2026')
 
     def test_add_new_movie_while_writing(self):
         self.client.force_login(self.tobi)

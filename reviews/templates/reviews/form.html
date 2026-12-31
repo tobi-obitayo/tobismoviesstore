@@ -29,9 +29,11 @@
               </details>
               {% endif %}
               {% include 'reviews/_field.html' with field=form.headline %}
+              {% include 'reviews/_field.html' with field=form.rating %}
               <div class="row">
-                <div class="col-md-6">{% include 'reviews/_field.html' with field=form.rating %}</div>
-                <div class="col-md-6">{% include 'reviews/_field.html' with field=form.watched_on %}</div>
+                <div class="col-md-6">{% include 'reviews/_field.html' with field=form.watched_month %}</div>
+                <div class="col-6 col-md-3">{% include 'reviews/_field.html' with field=form.watched_year %}</div>
+                <div class="col-6 col-md-3">{% include 'reviews/_field.html' with field=form.watched_day %}</div>
               </div>
               {% include 'reviews/_field.html' with field=form.body %}
               <button type="submit" name="action" value="publish" class="btn bg-dark text-white">
