@@ -237,6 +237,55 @@
   }
 }
 
+/* "See all reviews" on the home page: a movie ticket with a notch in each side. */
+.ticket-btn {
+  --notch: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 26px;
+  background: #ffc83d;
+  color: #2e2e2e;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  transition: background-color 0.15s, transform 0.15s;
+}
+.ticket-btn:hover,
+.ticket-btn:focus-visible {
+  background: #ffb700;
+  color: #2e2e2e;
+  transform: rotate(-2deg);
+}
+/* The notches would cut off a normal outline, so draw the keyboard focus inside. */
+.ticket-btn:focus-visible {
+  outline: 2px solid #2e2e2e;
+  outline-offset: -5px;
+}
+@media (max-width: 575px) {
+  .ticket-btn {
+    --notch: 6px;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket-btn {
+    transition: none;
+  }
+  .ticket-btn:hover,
+  .ticket-btn:focus-visible {
+    transform: none;
+  }
+}
+
 /* Site name in the navbar */
 .site-brand {
   display: flex;
