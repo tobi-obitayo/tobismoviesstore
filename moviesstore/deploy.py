@@ -22,7 +22,10 @@ PYTHON = str(Path(sys.prefix) / 'bin' / f'python{sys.version_info.major}.{sys.ve
 
 STEPS = [
     ('get the new code', ['git', 'pull', '--ff-only', 'origin', 'main']),
-    ('install packages', [PYTHON, '-m', 'pip', 'install', '-q', '-r', 'requirements.txt']),
+    # --no-index: only check, never download. The site can't answer visitors while
+    # this runs, and a half-finished install could break it.
+    ('find every package in requirements.txt', [PYTHON, '-m', 'pip', 'install',
+        '--no-index', '--disable-pip-version-check', '-q', '-r', 'requirements.txt']),
     ('update the database', [PYTHON, 'manage.py', 'migrate', '--noinput']),
 ]
 

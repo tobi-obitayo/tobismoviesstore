@@ -31,6 +31,8 @@ class DeployTests(SimpleTestCase):
         commands = [' '.join(call.args[0]) for call in self.run_step.call_args_list]
         for command, expected in zip(commands, ('git pull', 'pip install', 'migrate'), strict=True):
             self.assertIn(expected, command)
+        # Downloading packages would freeze the live site.
+        self.assertIn('--no-index', commands[1])
         self.assertTrue(self.reloaded())
 
     def test_refuses_everyone_else(self):
