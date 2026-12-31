@@ -1,9 +1,9 @@
-{% load review_tags %}
+{% load review_tags poster_tags %}
 <div class="col-md-6 mb-3">
   <div class="card h-100">
     <div class="row g-0">
       <div class="col-4 p-3">
-        <img src="{{ review.movie.image.url }}" class="rounded review-poster" alt="{{ review.movie.name }} poster">
+        <img src="{{ review.movie|poster_url }}" class="rounded review-poster poster" alt="{{ review.movie.name }} poster"{% if forloop.counter > 4 %} loading="lazy"{% endif %}>
       </div>
       <div class="col-8">
         <div class="card-body ps-0">

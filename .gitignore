@@ -3,6 +3,9 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# Small posters, made by movies/posters.py when needed
+media/posters/
+
 # Private to each computer
 moviesstore/local_settings.py
 *.sqlite3

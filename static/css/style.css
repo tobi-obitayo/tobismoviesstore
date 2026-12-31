@@ -49,6 +49,10 @@
   max-height: 200px;
   object-fit: contain;
 }
+/* Hold a poster-shaped space until the picture arrives, so the page doesn't jump. */
+.poster {
+  aspect-ratio: auto 2 / 3;
+}
 .review-body {
   font-size: 1.05rem;
   line-height: 1.7;

@@ -60,6 +60,10 @@ Every page on the site works this way. Pick any other link and you can trace the
 - **`select_related`** fetches reviews and movies together. Without it, a page of 17 movies would make
   17 extra trips to the database.
 
+- **Small posters.** Uploaded posters can be 10 MB each. `movies/posters.py` makes a small copy the first time
+  each one is shown, and pages use that. The copies are in `media/posters/`, and are safe to delete because they
+  get made again.
+
 ## When you change something
 
 - Changed a `models.py`? Run `python manage.py makemigrations`, then `python manage.py migrate`.

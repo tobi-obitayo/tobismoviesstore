@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load review_tags %}
+{% load review_tags poster_tags %}
 {% block content %}
 {% with review=template_data.review %}
 <div class="p-3">
@@ -27,7 +27,7 @@
         <a class="btn btn-outline-secondary" href="{% url 'reviews.index' %}">All reviews</a>
       </div>
       <div class="col-md-4 mb-3 text-center">
-        <img src="{{ review.movie.image.url }}" class="rounded img-card-400 mw-100" alt="{{ review.movie.name }} poster" />
+        <img src="{{ review.movie|poster_url }}" class="rounded img-card-400 mw-100" alt="{{ review.movie.name }} poster" />
         <p class="mt-3">
           <a class="btn bg-dark text-white" href="{% url 'movies.show' id=review.movie.id %}">Get it in the store - ${{ review.movie.price }}</a>
         </p>
