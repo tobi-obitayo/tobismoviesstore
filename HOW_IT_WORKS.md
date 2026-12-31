@@ -65,6 +65,22 @@ Every page on the site works this way. Pick any other link and you can trace the
 - Changed a `models.py`? Run `python manage.py makemigrations`, then `python manage.py migrate`.
 - Changed anything? Run `python manage.py test`.
 
+## How a push reaches the live site
+
+1. You push to `main` on GitHub.
+2. GitHub runs the tests (`.github/workflows/deploy.yml`). If any fail, it stops and the live site stays as it was.
+3. GitHub calls `/deploy/` on the live site with a secret token.
+4. `moviesstore/deploy.py` checks the token, pulls the code, installs packages, runs `migrate` and reloads the site.
+
+The token lives in two places: `DEPLOY_TOKEN` in `local_settings.py` on PythonAnywhere, and a GitHub Actions
+secret with the same name. To set it up or change it:
+
+1. Make a token: `python3 -c "import secrets; print(secrets.token_urlsafe(32))"`
+2. On PythonAnywhere, add `DEPLOY_TOKEN = 'your-token'` to `moviesstore/local_settings.py` and reload the site.
+3. On your computer, run `gh secret set DEPLOY_TOKEN` and paste the same token.
+
+If an update fails, the Actions tab on GitHub says which step, and the error log on PythonAnywhere says why.
+
 ## Try it yourself
 
 Add a `favorite_quote` to your reviews. You'll touch the model, a migration, the form's `fields` list and the

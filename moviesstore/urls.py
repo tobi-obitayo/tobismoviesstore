@@ -19,6 +19,8 @@ from django.urls import path, include
 from django.conf.urls.static import static
 from django.conf import settings
 
+from .deploy import deploy
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('home.urls')),
@@ -27,6 +29,7 @@ urlpatterns = [
     path('cart/', include('cart.urls')),
     path('movie-requests/', include('movie_requests.urls')),
     path('reviews/', include('reviews.urls')),
+    path('deploy/', deploy, name='deploy'),
 ]
 
 urlpatterns += static(settings.MEDIA_URL,

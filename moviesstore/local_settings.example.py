@@ -9,3 +9,6 @@
 
 SECRET_KEY = 'paste-your-new-key-here'
 DEBUG = False
+
+# Only on the live site, for automatic updates. See HOW_IT_WORKS.md.
+# DEPLOY_TOKEN = 'paste-your-deploy-token-here'

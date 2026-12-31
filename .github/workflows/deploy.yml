@@ -1,0 +1,42 @@
+# Every push to main: run the tests, then tell the live site to update itself.
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time, so two quick pushes don't update the site at once.
+concurrency: deploy
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: cp moviesstore/local_settings.example.py moviesstore/local_settings.py
+      - run: python manage.py test
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update PythonAnywhere
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$DEPLOY_TOKEN" ]; then
+            echo "::warning::The live site was not updated. Add the DEPLOY_TOKEN secret first (see HOW_IT_WORKS.md)."
+            exit 0
+          fi
+          curl --silent --show-error --fail-with-body --max-time 280 \
+            --request POST --header "X-Deploy-Token: $DEPLOY_TOKEN" \
+            https://tobitayo.pythonanywhere.com/deploy/

@@ -26,6 +26,11 @@ DEBUG = False
 
 ALLOWED_HOSTS = ['tobitayo.pythonanywhere.com', 'localhost', '127.0.0.1']
 
+# Automatic updates, see moviesstore/deploy.py. Off until local_settings.py on
+# the live site sets a token.
+DEPLOY_TOKEN = ''
+DEPLOY_WSGI_FILE = '/var/www/tobitayo_pythonanywhere_com_wsgi.py'
+
 try:
     from .local_settings import *
 except ModuleNotFoundError as error:
